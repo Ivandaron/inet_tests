@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: bibliotheque
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/bibliotheque_db?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Africa/Douala
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update     # create-drop en dev, validate en prod
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    date-format: yyyy-MM-dd
+
+server:
+  port: 8080
+
+# JWT
+app:
+  jwt:
+    secret: bibliothequeMunicipaleSuperSecretKey2024JwtSigningKeyMustBeLong
+    expiration-ms: 86400000   # 24h
+
+logging:
+  level:
+    com.bibliotheque: DEBUG
+    org.hibernate.SQL: DEBUG
